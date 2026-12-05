@@ -1,6 +1,3 @@
-# Exp 02 Word Count using MapReduce
-
-**Date:**
 
 ## AIM:
 To implement the Word Count program using the MapReduce programming model and determine the frequency of each word in the given input text.
@@ -32,14 +29,44 @@ Compile and execute the program.
 Verify and display the word frequencies.
 
 ## PROGRAM:
+```python
+from collections import defaultdict
+print("="*20)
+text = input("Enter the text here: ")
+print("="*20)
 
-*(Paste the Java code for the Word Count MapReduce program here.)*
+def mapper(text):
+  mapped = []
+  words = text.lower().split()
+  for word in words:
+    mapped.append((word, 1))
+  return mapped
 
+def reducer(mapped_data):
+  result = defaultdict(int)
+  for key, value in mapped_data:
+    result[key] += value
+  return result
+
+mapped = mapper(text)
+reduced = reducer(mapped)
+
+print("="*20)
+print("Mapped Output:")
+print("-"*20)
+for item in mapped:
+  print(item)
+print("="*20)
+print("Word Frequencies:")
+print("-"*20)
+for word in sorted(reduced):
+  print(f"{word} : {reduced[word]}")
+print("="*20)
+```
 ## OUTPUT:
+<img width="993" height="435" alt="image" src="https://github.com/user-attachments/assets/1280dadf-8e0a-43d1-9ed0-379fed9dcc94" />
 
-*(Paste the execution output showing the frequency of each word here.)*
 
 ## RESULT:
 
 The Word Count program using the MapReduce programming model was implemented successfully, and the frequency of each word in the given input text was computed correctly.
-```
